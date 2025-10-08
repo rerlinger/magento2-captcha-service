@@ -1,0 +1,44 @@
+{
+    "name": "bitstree/magento2-captcha-service",
+    "description": "Original Friendly Captcha integration for Magento 2",
+    "version": "1.0.0",
+    "type": "magento2-module",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Robert Erlinger",
+            "email": "robert.erlinger@bitstree.at",
+            "homepage": "https://www.bitstree.at",
+            "role": "Developer"
+        }
+    ],
+    "keywords": [
+        "magento2",
+        "captcha",
+        "friendly-captcha",
+        "privacy",
+        "security",
+        "gdpr"
+    ],
+    "require": {
+        "php": ">=7.4.0",
+        "magento/framework": ">=103.0.0",
+        "magento/module-store": "*",
+        "magento/module-config": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "BitsTree\\CaptchaService\\": ""
+        }
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://repo.magento.com/"
+        }
+    ],
+    "minimum-stability": "stable"
+}

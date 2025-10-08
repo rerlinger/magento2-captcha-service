@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <bitstree_captcha>
+            <general>
+                <site_key>FCMTGU5EOJWG6RQC</site_key>
+                <secret_key backend_model="Magento\Config\Model\Config\Backend\Encrypted">test-secret-key</secret_key>
+            </general>
+            <appearance>
+                <theme>light</theme>
+                <language>en</language>
+            </appearance>
+            <frontend_areas>
+                <customer_login>1</customer_login>
+                <customer_registration>1</customer_registration>
+                <password_reset>1</password_reset>
+                <customer_account_edit>0</customer_account_edit>
+                <contact_index_index>0</contact_index_index>
+                <product_review>0</product_review>
+                <newsletter>0</newsletter>
+                <send_friend>0</send_friend>
+                <checkout_index_index>0</checkout_index_index>
+                <paypal_payflowpro>0</paypal_payflowpro>
+            </frontend_areas>
+            <admin_areas>
+                <adminhtml_auth_login>0</adminhtml_auth_login>
+                <adminhtml_auth_forgotpassword>0</adminhtml_auth_forgotpassword>
+            </admin_areas>
+        </bitstree_captcha>
+    </default>
+</config>

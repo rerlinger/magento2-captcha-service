@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    
+    <!-- Admin Login Validation -->
+    <event name="controller_action_predispatch_admin_auth_login">
+        <observer name="bitstree_captcha_admin_login" 
+                  instance="BitsTree\CaptchaService\Observer\ValidateCaptcha" />
+    </event>
+    
+    <!-- Admin Forgot Password Validation -->
+    <event name="controller_action_predispatch_admin_auth_forgotpassword">
+        <observer name="bitstree_captcha_admin_forgotpassword" 
+                  instance="BitsTree\CaptchaService\Observer\ValidateCaptcha" />
+    </event>
+    
+</config>

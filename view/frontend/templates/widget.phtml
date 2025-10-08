@@ -1,0 +1,50 @@
+<?php
+/**
+ * Captcha Widget Template
+ * 
+ * Frontend template for rendering captcha widget
+ * Based on Friendly Captcha official documentation
+ * 
+ * @var \BitsTree\CaptchaService\Block\Widget $block
+ * @author Robert Erlinger <robert.erlinger@bitstree.at>
+ * @package BitsTree\CaptchaService
+ * @copyright Copyright (c) 2024 BitsTree GmbH (https://www.bitstree.at)
+ * @license MIT License
+ */
+
+if (!$block->shouldDisplay()) {
+    return;
+}
+
+$widgetId = $block->getWidgetId();
+$config = $block->getWidgetConfig();
+?>
+
+<!-- Friendly Captcha Widget -->
+<div class="captcha-widget-container" id="<?= $block->escapeHtmlAttr($widgetId) ?>-container">
+    <div 
+        class="frc-captcha" 
+        id="<?= $block->escapeHtmlAttr($widgetId) ?>"
+        data-sitekey="<?= $block->escapeHtmlAttr($config['sitekey']) ?>"
+        data-theme="<?= $block->escapeHtmlAttr($config['theme']) ?>"
+        data-lang="<?= $block->escapeHtmlAttr($config['lang']) ?>"
+        data-callback="<?= $block->escapeHtmlAttr($config['callback']) ?>">
+    </div>
+</div>
+
+<script>
+require([
+    'jquery',
+    'BitsTree_CaptchaService/js/widget'
+], function($, CaptchaWidget) {
+    'use strict';
+    
+    $(document).ready(function() {
+        new CaptchaWidget({
+            containerId: '<?= $block->escapeJs($widgetId) ?>-container',
+            widgetId: '<?= $block->escapeJs($widgetId) ?>',
+            config: <?= /* @noEscape */ json_encode($config) ?>
+        });
+    });
+});
+</script>

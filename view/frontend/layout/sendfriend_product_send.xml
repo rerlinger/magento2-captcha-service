@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="form.additional.info">
+            <block class="BitsTree\CaptchaService\Block\Widget"
+                   name="bitstree.captcha.send.friend"
+                   after="-"
+                   template="BitsTree_CaptchaService::widget.phtml"
+                   ifconfig="bitstree_captcha/frontend_areas/send_friend">
+                <arguments>
+                    <argument name="form_area" xsi:type="string">send_friend</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

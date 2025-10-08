@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    
+    <!-- Contact Form Validation -->
+    <event name="controller_action_predispatch_contact_index_post">
+        <observer name="bitstree_captcha_contact_form" 
+                  instance="BitsTree\CaptchaService\Observer\ValidateCaptcha" />
+    </event>
+    
+    <!-- Newsletter Subscription Validation -->
+    <event name="controller_action_predispatch_newsletter_subscriber_new">
+        <observer name="bitstree_captcha_newsletter" 
+                  instance="BitsTree\CaptchaService\Observer\ValidateCaptcha" />
+    </event>
+    
+    <!-- Customer Login Validation -->
+    <event name="controller_action_predispatch_customer_account_loginPost">
+        <observer name="bitstree_captcha_customer_login" 
+                  instance="BitsTree\CaptchaService\Observer\ValidateCaptcha" />
+    </event>
+    
+    <!-- Customer Registration Validation -->
+    <event name="controller_action_predispatch_customer_account_createPost">
+        <observer name="bitstree_captcha_customer_registration" 
+                  instance="BitsTree\CaptchaService\Observer\ValidateCaptcha" />
+    </event>
+    
+    <!-- Password Reset Validation -->
+    <event name="controller_action_predispatch_customer_account_forgotPasswordPost">
+        <observer name="bitstree_captcha_password_reset" 
+                  instance="BitsTree\CaptchaService\Observer\ValidateCaptcha" />
+    </event>
+    
+    <!-- Customer Account Edit Validation -->
+    <event name="controller_action_predispatch_customer_account_editPost">
+        <observer name="bitstree_captcha_customer_edit" 
+                  instance="BitsTree\CaptchaService\Observer\ValidateCaptcha" />
+    </event>
+    
+    <!-- Product Review Validation -->
+    <event name="controller_action_predispatch_review_product_post">
+        <observer name="bitstree_captcha_product_review" 
+                  instance="BitsTree\CaptchaService\Observer\ValidateCaptcha" />
+    </event>
+    
+    <!-- Send to Friend Validation -->
+    <event name="controller_action_predispatch_sendfriend_product_sendmail">
+        <observer name="bitstree_captcha_send_friend" 
+                  instance="BitsTree\CaptchaService\Observer\ValidateCaptcha" />
+    </event>
+    
+    <!-- Checkout Place Order Validation -->
+    <event name="controller_action_predispatch_checkout_onepage_saveOrder">
+        <observer name="bitstree_captcha_checkout" 
+                  instance="BitsTree\CaptchaService\Observer\ValidateCaptcha" />
+    </event>
+    
+    <!-- PayPal PayflowPro Validation -->
+    <event name="controller_action_predispatch_paypal_payflowpro_form">
+        <observer name="bitstree_captcha_paypal_payflowpro" 
+                  instance="BitsTree\CaptchaService\Observer\ValidateCaptcha" />
+    </event>
+    
+</config>

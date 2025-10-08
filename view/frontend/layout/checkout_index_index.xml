@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="checkout.root">
+            <block class="BitsTree\CaptchaService\Block\Widget"
+                   name="bitstree.captcha.checkout"
+                   template="BitsTree_CaptchaService::widget.phtml"
+                   ifconfig="bitstree_captcha/frontend_areas/checkout_index_index">
+                <arguments>
+                    <argument name="form_area" xsi:type="string">checkout_index_index</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>
